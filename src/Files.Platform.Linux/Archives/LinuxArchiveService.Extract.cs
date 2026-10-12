@@ -152,8 +152,7 @@ namespace Files.Platform.Linux.Archives
 						{
 							// Hardlinks use archive-root targets and are reported as unsupported, never converted to symlinks.
 							// Parent segments could escape through another archive link; accept only downward relative targets.
-							if (entry.IsHardLink || !ArchivePathValidator.IsSafeLinkTarget(relative, entry.LinkTarget) || entry.LinkTarget.Split('/').Contains("..", StringComparer.Ordinal) || FileSystemEntry.GetKind(full) != EntryKind.None)
-							if (!ArchivePathValidator.IsSafeLinkTarget(relative, entry.LinkTarget) || entry.LinkTarget.Split('/').Contains("..", StringComparer.Ordinal) || parent.EntryExists(name))
+							if (entry.IsHardLink || !ArchivePathValidator.IsSafeLinkTarget(relative, entry.LinkTarget) || entry.LinkTarget.Split('/').Contains("..", StringComparer.Ordinal) || parent.EntryExists(name))
 							{
 								skipped++;
 								continue;
