@@ -2,7 +2,6 @@
 <Project Sdk="Uno.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>$(DesktopTargetFramework)</TargetFrameworks>
         <OutputType>Exe</OutputType>
         <AssemblyName>Files</AssemblyName>
         <DefaultLanguage>en-US</DefaultLanguage>
@@ -200,6 +199,14 @@
         <ProjectReference Include="..\Files.App.CsWin32\Files.App.CsWin32.csproj" />
         <ProjectReference Include="..\Files.App.BackgroundTasks\Files.App.BackgroundTasks.csproj" />
         <ProjectReference Include="..\Files.Platform.Windows\Files.Platform.Windows.csproj" />
+    </ItemGroup>
+
+    <!--  Native Wayland host (default for the Linux desktop target, see Directory.Build.props); X11 stays the fallback  -->
+    <PropertyGroup Condition="'$(TargetFramework)' == '$(DesktopTargetFramework)' And '$(FilesUseUnoWayland)' == 'true'">
+        <DefineConstants>$(DefineConstants);UNO_WAYLAND</DefineConstants>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(TargetFramework)' == '$(DesktopTargetFramework)' And '$(FilesUseUnoWayland)' == 'true'">
+        <PackageReference Include="Uno.WinUI.Runtime.Skia.Wayland" />
     </ItemGroup>
 
     <ItemGroup Condition="'$(TargetFramework)' == '$(DesktopTargetFramework)'">

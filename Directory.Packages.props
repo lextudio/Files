@@ -66,4 +66,23 @@
     <PackageVersion Include="Markdig" Version="0.38.0" />
     <PackageVersion Include="ColorCode.Core" Version="2.0.15" />
   </ItemGroup>
+  <!--  Native Wayland host from the MemerGamer/uno fork; see docs/linux-port/wayland-packages.md  -->
+  <PropertyGroup>
+    <UnoWaylandVersion Condition="'$(UnoWaylandVersion)' == ''">6.7.135-wayland.4</UnoWaylandVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(FilesUseUnoWayland)' == 'true'">
+    <RestoreConfigFile Condition="'$(RestoreConfigFile)' == ''">$(MSBuildThisFileDirectory)nuget.wayland.config</RestoreConfigFile>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(FilesUseUnoWayland)' == 'true'">
+    <PackageVersion Update="Uno.WinUI" Version="$(UnoWaylandVersion)" />
+    <PackageVersion Update="Uno.WinUI.Runtime.Skia.X11" Version="$(UnoWaylandVersion)" />
+    <PackageVersion Include="Uno.WinUI.Runtime.Skia.Wayland" Version="$(UnoWaylandVersion)" />
+  </ItemGroup>
+  <!--  Uno.Sdk rejects any Uno.WinUI other than its own release (UNOB0005); allow only the reviewed fork cohort with its unchanged 6.7.135 SDK base.
+       Runs before UnoSdkVersionCheck evaluates its condition, which is the only user of PkgUno_WinUI.  -->
+  <Target Name="_FilesAllowUnoWaylandPackages" BeforeTargets="BeforeBuild;ResolveReferences" Condition="'$(FilesUseUnoWayland)' == 'true' And '$(UnoWaylandVersion)' == '6.7.135-wayland.4' And '$(UnoVersion)' == '6.7.135' And $([System.IO.Path]::GetFileName($(PkgUno_WinUI))) == '$(UnoWaylandVersion)'">
+    <PropertyGroup>
+      <PkgUno_WinUI />
+    </PropertyGroup>
+  </Target>
 </Project>

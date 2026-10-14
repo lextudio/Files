@@ -409,6 +409,7 @@ FodyWeavers.xsd
 *.sln.iml
 .idea/
 src/Files.App/Assets/FilesOpenDialog/Files.App.Launcher.exe.sha256
+# Local tools and verified Uno fork package feed (.cache/uno-wayland-feed).
 .cache/
 
 # Shared opt-in Linux publish analysis profile
