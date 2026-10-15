@@ -1241,7 +1241,7 @@ namespace Files.App.Views.Layouts
 				MainWindow.Instance.SetCanWindowToFront(false);
 				itemDragging = true;
 #if !WINDOWS
-				Files.App.Services.Desktop.DesktopFileDragHelper.StartExternalDrag(orderedItems.Select(x => x.ItemPath));
+				Files.App.Services.Desktop.DesktopFileDragHelper.StartDrag(e.Data, orderedItems.Select(x => x.ItemPath));
 #endif
 			}
 			catch (Exception)

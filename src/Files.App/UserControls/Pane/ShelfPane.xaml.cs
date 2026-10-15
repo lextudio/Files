@@ -105,7 +105,7 @@ namespace Files.App.UserControls
 			}
 #else
 			e.Data.Properties["Files_ActionBinder"] = "Files_ShelfBinder";
-			Files.App.Services.Desktop.DesktopFileDragHelper.StartExternalDrag(paths);
+			Files.App.Services.Desktop.DesktopFileDragHelper.StartDrag(e.Data, paths);
 #endif
 		}
 
