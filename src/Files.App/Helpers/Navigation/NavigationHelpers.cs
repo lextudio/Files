@@ -388,10 +388,10 @@ namespace Files.App.Helpers
 					: navigationArg == MainPageViewModel.SelectedTabItem?.NavigationParameter?.NavigationParameter;
 				if (isCurrent)
 				{
-					var title = $"{windowTitle} - {(OperatingSystem.IsLinux() ? Strings.LinuxAppDisplayName.GetLocalizedResource() : "Files")}";
+					var title = $"{windowTitle} - {(OperatingSystem.IsLinux() ? Strings.DesktopAppDisplayName.GetLocalizedResource() : "Files")}";
 #if !WINDOWS
-					title = Files.Platform.Linux.Windowing.X11WindowChrome.SanitizeTitle(MainWindow.FormatRootModeTitle(title));
-					MainWindow.Instance.UpdateLinuxWindowTitle(title);
+					title = Files.Platform.Posix.WindowTitle.Sanitize(MainWindow.FormatRootModeTitle(title));
+					MainWindow.Instance.UpdateWindowTitle(title);
 #endif
 					MainWindow.Instance.AppWindow.Title = title;
 				}
@@ -429,7 +429,7 @@ namespace Files.App.Helpers
 		}
 
 		// The Linux app has one window per process, so a new window is a second process that skips single instance forwarding
-		private static Task LaunchNewLinuxInstance()
+		private static Task LaunchNewDesktopInstance()
 		{
 			try
 			{
@@ -447,7 +447,7 @@ namespace Files.App.Helpers
 				startInfo.Environment["FILES_NO_SINGLE_INSTANCE"] = "1";
 				startInfo.ArgumentList.Add("--new-window");
 #if !WINDOWS
-				if (Files.Platform.Linux.Elevation.RootActionMode.IsRequested(Program.LaunchArguments))
+				if (Files.Platform.Posix.Elevation.RootActionMode.IsRequested(Program.LaunchArguments))
 					startInfo.ArgumentList.Add("--root");
 #endif
 				System.Diagnostics.Process.Start(startInfo)?.Dispose();
@@ -473,7 +473,7 @@ namespace Files.App.Helpers
 		public static Task LaunchNewWindowAsync()
 		{
 			if (OperatingSystem.IsLinux())
-				return LaunchNewLinuxInstance();
+				return LaunchNewDesktopInstance();
 
 			return Launcher.LaunchUriAsync(new Uri("files-dev:?window=")).AsTask();
 		}
@@ -508,7 +508,7 @@ namespace Files.App.Helpers
 				)
 			{
 #if !WINDOWS
-				opened = await OpenFilesLinuxAsync(selectedItems.Select(x => x.GetRequiredPath()));
+				opened = await OpenFilesDesktopAsync(selectedItems.Select(x => x.GetRequiredPath()));
 #else
 				opened = await Win32Helper.InvokeWin32ComponentAsync(string.Join('|', selectedItems.Select(x => x.ItemPath)), associatedInstance);
 #endif
@@ -552,7 +552,7 @@ namespace Files.App.Helpers
 			var arguments = string.Join(" ", items.Select(item => $"\"{item.Path}\""));
 			await Win32Helper.InvokeWin32ComponentAsync(executablePath, associatedInstance, arguments);
 #else
-			await RunWithItemsLinuxAsync(executablePath, items.Select(item => item.Path).ToArray());
+			await RunWithItemsDesktopAsync(executablePath, items.Select(item => item.Path).ToArray());
 #endif
 		}
 
@@ -593,7 +593,7 @@ namespace Files.App.Helpers
 			}
 
 #if !WINDOWS
-			return await OpenPathLinuxAsync(path, associatedInstance, openViaApplicationPicker, selectItems, forceOpenInNewTab);
+			return await OpenPathDesktopAsync(path, associatedInstance, openViaApplicationPicker, selectItems, forceOpenInNewTab);
 #else
 			return await OpenPathWindowsAsync(path, associatedInstance, itemType, openSilent, openViaApplicationPicker, selectItems, args, forceOpenInNewTab);
 #endif

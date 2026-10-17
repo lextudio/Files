@@ -19,11 +19,11 @@ namespace Files.App.Data.Contexts
 #if WINDOWS
 			return new HomeFolder();
 #else
-			return new LinuxHomeFolder(
+			return new DesktopHomeFolder(
 				Ioc.Default.GetRequiredService<IUserDirectories>(),
 				Ioc.Default.GetRequiredService<Files.Platform.Abstractions.Volumes.IVolumeService>(),
 				Ioc.Default.GetRequiredService<Files.Platform.Abstractions.Recent.IRecentFilesStore>(),
-				Ioc.Default.GetRequiredService<Files.Platform.Abstractions.Gvfs.INetworkLocationService>());
+				Ioc.Default.GetRequiredService<Files.Platform.Abstractions.Network.INetworkLocationService>());
 #endif
 		}
 

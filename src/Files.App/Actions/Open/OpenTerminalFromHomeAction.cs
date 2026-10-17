@@ -12,7 +12,7 @@ namespace Files.App.Actions
 #if WINDOWS
 			=> Strings.OpenTerminal.GetLocalizedResource();
 #else
-			=> Strings.OpenTerminalLinux.GetLocalizedResource();
+			=> Strings.OpenTerminalDesktop.GetLocalizedResource();
 #endif
 
 		public override string Description

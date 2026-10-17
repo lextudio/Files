@@ -10,7 +10,7 @@ namespace Files.App.Actions
 #if WINDOWS
 			=> Strings.OpenTerminalAsAdmin.GetLocalizedResource();
 #else
-			=> Strings.OpenTerminalAsAdminLinux.GetLocalizedResource();
+			=> Strings.OpenTerminalAsAdminDesktop.GetLocalizedResource();
 #endif
 
 		public override string Description

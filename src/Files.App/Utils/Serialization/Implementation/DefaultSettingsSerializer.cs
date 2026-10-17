@@ -11,7 +11,7 @@ using Windows.Win32.Storage.FileSystem;
 using static Files.App.Helpers.Win32Helper;
 using static Files.App.Helpers.Win32PInvoke;
 #else
-using Files.Platform.Linux.Native;
+using Files.Platform.Posix.Native;
 #endif
 
 namespace Files.App.Utils.Serialization.Implementation

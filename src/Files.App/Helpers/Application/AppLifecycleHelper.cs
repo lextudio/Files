@@ -328,9 +328,7 @@ namespace Files.App.Helpers
 #if WINDOWS
 					.AddWindowsPlatform()
 #else
-					.AddLinuxPlatform()
-					.AddSingleton<Files.Platform.Linux.Instance.LinuxSingleInstanceService>(_ => Program.SingleInstance ?? new Files.Platform.Linux.Instance.LinuxSingleInstanceService())
-					.AddLinuxSystemIntegration()
+					.AddDesktopPlatform()
 #endif
 					// Settings services
 					.AddSingleton<IUserSettingsService, UserSettingsService>()

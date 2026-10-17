@@ -34,7 +34,7 @@ namespace Files.App.Data.Factories
 		public static Task<List<ContextMenuFlyoutItemViewModel>> GetItemContextShellCommandsAsync(string? workingDir, List<ListedItem> selectedItems, bool shiftPressed, bool showOpenMenu, CancellationToken cancellationToken)
 		{
 #if !WINDOWS
-			return GetLinuxItemContextCommandsAsync(workingDir, selectedItems, shiftPressed, showOpenMenu, cancellationToken);
+			return GetDesktopItemContextCommandsAsync(workingDir, selectedItems, shiftPressed, showOpenMenu, cancellationToken);
 #else
 			return ShellContextFlyoutFactory.GetShellContextmenuAsync(shiftPressed: shiftPressed, showOpenMenu: showOpenMenu, workingDirectory: workingDir, selectedItems: selectedItems, cancellationToken: cancellationToken);
 #endif
@@ -377,7 +377,7 @@ namespace Files.App.Data.Factories
 					#if WINDOWS
 					Items = GetNewItemItems(state.CommandsViewModel, state.CanCreateFileInPage),
 #else
-					Items = GetLinuxNewItemItems(state.CanCreateFileInPage, state.Commands[Commands.CreateFolder], cancellationToken),
+					Items = GetDesktopNewItemItems(state.CanCreateFileInPage, state.Commands[Commands.CreateFolder], cancellationToken),
 #endif
 					ShowItem = !state.ItemsSelected,
 					ShowInFtpPage = true
@@ -891,7 +891,7 @@ namespace Files.App.Data.Factories
 		public static List<ContextMenuFlyoutItemViewModel> GetNewItemItems(BaseLayoutViewModel commandsViewModel, bool canCreateFileInPage)
 		{
 #if !WINDOWS
-			return GetLinuxNewItemItems(canCreateFileInPage);
+			return GetDesktopNewItemItems(canCreateFileInPage);
 #else
 			var list = new List<ContextMenuFlyoutItemViewModel>()
 			{

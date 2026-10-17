@@ -73,7 +73,7 @@ namespace Files.App.Services
 				_Computers.Add(networkItem);
 
 #if !WINDOWS
-			StartLinuxWatching();
+			StartPlatformWatching();
 #endif
 		}
 
@@ -82,7 +82,7 @@ namespace Files.App.Services
 		{
 #if !WINDOWS
 			// Connected GVfs locations (smb, sftp, ftp, dav, nfs...); LINUX-TODO(network-discovery): browse the LAN with Avahi
-			return await Task.FromResult(GetLinuxNetworkItems());
+			return await Task.FromResult(GetPlatformNetworkItems());
 #else
 			var result = await Win32Helper.GetShellFolderAsync(guid, false, true, 0, int.MaxValue);
 
@@ -114,7 +114,7 @@ namespace Files.App.Services
 		public async Task<IEnumerable<IFolder>> GetShortcutsAsync()
 		{
 #if !WINDOWS
-			return await Task.FromResult(GetLinuxNetworkItems());
+			return await Task.FromResult(GetPlatformNetworkItems());
 #else
 			var networkLocations = await STATask.Run(() =>
 			{

@@ -10,7 +10,7 @@ namespace Files.App.Utils.Storage
 #if WINDOWS
 			return new ShellFilesystemOperations(associatedInstance!);
 #else
-			return new LinuxFilesystemOperations(associatedInstance);
+			return new DesktopFilesystemOperations(associatedInstance);
 #endif
 		}
 	}

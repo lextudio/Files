@@ -197,7 +197,7 @@ namespace Files.App.Views.Layouts
 #if WINDOWS
 			=> CollectionViewSource.View;
 #else
-			=> linuxGroupedItemsSource?.Items ?? CollectionViewSource.Source;
+			=> desktopGroupedItemsSource?.Items ?? CollectionViewSource.Source;
 #endif
 
 		public CollectionViewSource CollectionViewSource
@@ -213,7 +213,7 @@ namespace Files.App.Views.Layouts
 
 				collectionViewSource = value;
 #if !WINDOWS
-				UpdateLinuxGroupedItemsSource();
+				UpdateDesktopGroupedItemsSource();
 #endif
 
 				NotifyPropertyChanged(nameof(CollectionViewSource));
@@ -1049,7 +1049,7 @@ namespace Files.App.Views.Layouts
 			CharacterReceived -= Page_CharacterReceived;
 			UnhookScrollDeferTracking();
 #if !WINDOWS
-			DisposeLinuxGroupedItemsSource();
+			DisposeDesktopGroupedItemsSource();
 #endif
 			var folderSettings = FolderSettings
 				?? throw new InvalidOperationException("The layout does not have folder settings.");
@@ -1792,7 +1792,7 @@ namespace Files.App.Views.Layouts
 			UnhookScrollDeferTracking();
 			StatusBarViewModel.Dispose();
 #if !WINDOWS
-			DisposeLinuxGroupedItemsSource();
+			DisposeDesktopGroupedItemsSource();
 #endif
 			dragOverItem = null;
 			hoveredItem = null;
@@ -1820,7 +1820,7 @@ namespace Files.App.Views.Layouts
 				// Replacing the source rebuilds the list from scratch (a visible empty flash), so keep it when unchanged
 				if (CollectionViewSource.IsSourceGrouped && ReferenceEquals(CollectionViewSource.Source, shellViewModel.FilesAndFolders.GroupedCollection)
 #if !WINDOWS
-					&& linuxGroupedItemsSource is not null
+					&& desktopGroupedItemsSource is not null
 #endif
 				)
 					return;

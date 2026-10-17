@@ -25,7 +25,7 @@ namespace Files.App.Helpers
 		{
 #if !WINDOWS
 			// No shell extensions on Linux: skip the Win32 shell menu entirely (no COM, no delay)
-			return await GetLinuxContextMenuAsync(selectedItems, cancellationToken);
+			return await GetDesktopContextMenuAsync(selectedItems, cancellationToken);
 #else
 			return await GetWindowsContextMenuAsync(showOpenMenu, shiftPressed, workingDirectory, selectedItems, cancellationToken);
 #endif

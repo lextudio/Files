@@ -58,7 +58,7 @@ namespace Files.App.ViewModels.Properties
 		{
 			if (OperatingSystem.IsLinux())
 			{
-				await GetSpecialPropertiesLinuxAsync();
+				await GetSpecialPropertiesDesktopAsync();
 				return;
 			}
 
@@ -161,7 +161,7 @@ namespace Files.App.ViewModels.Properties
 #endif
 		}
 
-		private async Task GetSpecialPropertiesLinuxAsync()
+		private async Task GetSpecialPropertiesDesktopAsync()
 		{
 			ViewModel.ItemAttributesVisibility = false;
 			ViewModel.ItemCreatedTimestampVisibility = false;

@@ -16,7 +16,7 @@ namespace Files.App.Actions
 #if WINDOWS
 			=> Strings.OpenTerminal.GetLocalizedResource();
 #else
-			=> Strings.OpenTerminalLinux.GetLocalizedResource();
+			=> Strings.OpenTerminalDesktop.GetLocalizedResource();
 #endif
 
 		public virtual string Description
@@ -51,7 +51,7 @@ namespace Files.App.Actions
 				return Task.CompletedTask;
 
 #if !WINDOWS
-			return OpenLinuxTerminalsAsync(paths);
+			return OpenDesktopTerminalsAsync(paths);
 #else
 			var terminalStartInfo = GetProcessStartInfo(paths);
 			if (terminalStartInfo is null)
@@ -73,7 +73,7 @@ namespace Files.App.Actions
 		}
 
 #if !WINDOWS
-		private static async Task OpenLinuxTerminalsAsync(string[] paths)
+		private static async Task OpenDesktopTerminalsAsync(string[] paths)
 		{
 			var launcher = Ioc.Default.GetRequiredService<Files.Platform.Abstractions.Launching.ILauncherService>();
 			foreach (var path in paths)

@@ -42,7 +42,7 @@ namespace Files.App
 #else
 			ExtendsContentIntoTitleBar = UseClientSideDecorations;
 #endif
-			Title = OperatingSystem.IsLinux() ? Strings.LinuxAppDisplayName.GetLocalizedResource() : "Files";
+			Title = OperatingSystem.IsLinux() ? Strings.DesktopAppDisplayName.GetLocalizedResource() : "Files";
 #if !WINDOWS
 			Title = FormatRootModeTitle(Title);
 #endif

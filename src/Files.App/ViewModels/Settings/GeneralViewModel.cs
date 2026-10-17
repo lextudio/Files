@@ -567,7 +567,7 @@ namespace Files.App.ViewModels.Settings
 #if WINDOWS
 			=> Strings.ShowOpenTerminal.GetLocalizedResource();
 #else
-			=> Strings.ShowOpenTerminalLinux.GetLocalizedResource();
+			=> Strings.ShowOpenTerminalDesktop.GetLocalizedResource();
 #endif
 
 		public bool ShowOpenTerminal

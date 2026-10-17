@@ -580,7 +580,7 @@ namespace Files.App.Views.Shells
 			var shellViewModel = this.GetRequiredShellViewModel();
 			if (shellViewModel.HasNoWatcher
 #if !WINDOWS
-				|| shellViewModel.IsLinuxWatcherPolling
+				|| shellViewModel.IsDesktopWatcherPolling
 #endif
 				)
 				await Refresh_Click();

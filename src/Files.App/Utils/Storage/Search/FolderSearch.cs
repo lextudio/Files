@@ -129,7 +129,7 @@ namespace Files.App.Utils.Storage
 		private async Task AddItemsForHomeAsync(IList<ListedItem> results, CancellationToken token)
 		{
 #if !WINDOWS
-			await SearchLinuxAsync("Home", results, token);
+			await SearchDesktopAsync("Home", results, token);
 #else
 			if (IsTagQuery(AQSQuery))
 			{

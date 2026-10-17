@@ -36,7 +36,7 @@ namespace Files.App.Actions
 				if (!await Launcher.LaunchFileAsync(settingsJsonFile))
 					await ContextMenu.InvokeVerb("open", settingsJsonFile.Path);
 #else
-				await NavigationHelpers.OpenFileLinuxAsync(settingsJsonFile.Path);
+				await NavigationHelpers.OpenFileDesktopAsync(settingsJsonFile.Path);
 #endif
 			}
 			catch (Exception ex)
