@@ -453,6 +453,7 @@ namespace Files.App.Helpers
 #if !WINDOWS
 			Files.App.Storage.Archives.ArchiveServiceCollectionExtensions.AddArchiveStorables(services);
 			services.AddSingleton<Files.Platform.Abstractions.Archives.IArchivePasswordPrompt, Files.App.Actions.ArchivePasswordPrompt>();
+			services.AddSingleton<Files.Platform.Abstractions.Volumes.IVolumePassphrasePrompt, Files.App.Utils.VolumePassphrasePrompt>();
 #endif
 
 			// Conditional DI
