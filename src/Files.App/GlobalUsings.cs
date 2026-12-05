@@ -78,7 +78,12 @@ global using global::Files.Platform.Abstractions;
 #if WINDOWS
 global using global::Files.Platform.Windows;
 #else
+#if !DESKTOP_MACOS
 global using global::Files.Platform.Linux;
+#endif
+#if DESKTOP_MACOS
+global using global::Files.Platform.MacOS;
+#endif
 #endif
 
 // Files.App.Storage

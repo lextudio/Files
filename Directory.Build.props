@@ -11,7 +11,8 @@
     <DesktopTargetFramework>$(BaseTargetFramework)-desktop</DesktopTargetFramework>
     <!-- Opt-in (-p:FilesWin32Compat=true): compiles the leftover Win32 code on the desktop TFM against CsWin32 types, for inventory only. -->
     <FilesWin32Compat Condition="'$(FilesWin32Compat)' == ''">false</FilesWin32Compat>
-    <!-- Desktop (Uno Skia) OS target: Linux (X11). Overridable for other desktop heads. -->
+    <!-- Desktop (Uno Skia) OS target: Linux (X11) or macOS (AppKit). Defaults to the host OS; override with -p:FilesDesktopOS=macOS. -->
+    <FilesDesktopOS Condition="'$(FilesDesktopOS)' == '' And $([MSBuild]::IsOSPlatform('OSX'))">macOS</FilesDesktopOS>
     <FilesDesktopOS Condition="'$(FilesDesktopOS)' == ''">Linux</FilesDesktopOS>
 
     <!--  Set the Linux-only Uno targets before NuGet imports Directory.Packages.props, including outer builds.  -->

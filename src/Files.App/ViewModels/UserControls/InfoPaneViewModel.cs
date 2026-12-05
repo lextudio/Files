@@ -326,7 +326,9 @@ namespace Files.App.ViewModels.UserControls
 				contentPageContext.PageType != ContentPageTypes.ZipFolder &&
 				(FileExtensionHelpers.IsAudioFile(ext) || FileExtensionHelpers.IsVideoFile(ext)))
 			{
-#if DESKTOP
+#if DESKTOP_MACOS
+				return await NativePreviewFallback.CreateMediaAsync(item, token);
+#elif DESKTOP
 				if (!Files.Platform.Linux.Media.MpvMediaPlayer.IsAvailable && !NativePreviewSupport.IsAvailable)
 					return await NativePreviewFallback.CreateMediaAsync(item, token);
 
@@ -357,7 +359,7 @@ namespace Files.App.ViewModels.UserControls
 			}
 
 #else
-#if DESKTOP
+#if DESKTOP && !DESKTOP_MACOS
 			if (ext is ".html" or ".htm" && Files.Platform.Linux.Previews.HtmlSnapshotRenderer.IsAvailable)
 				return new LinuxHtmlPreview(new HtmlPreviewViewModel(item), token);
 #endif
