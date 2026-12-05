@@ -157,7 +157,12 @@ namespace Files.App.Data.Models
 		{
 			try
 			{
-				var result = await FileThumbnailHelper.GetIconAsync(
+				byte[]? result = null;
+#if DESKTOP_MACOS
+				// Use Finder's sidebar icons for the well-known folders (Desktop, Downloads, Applications, ...).
+				result = Files.Platform.MacOS.MacOSSidebarIcons.Render(path, Files.Platform.MacOS.MacOSSidebarAppearance.IconPixelSize);
+#endif
+				result ??= await FileThumbnailHelper.GetIconAsync(
 					path,
 					Constants.ShellIconSizes.Small,
 					isFolder,
