@@ -40,7 +40,8 @@ namespace Files.App
 #if WINDOWS
 			ExtendsContentIntoTitleBar = true;
 #else
-			ExtendsContentIntoTitleBar = UseClientSideDecorations;
+			// macOS extends the content under the native title bar through AppKit instead (see MainWindow.MacOS.cs).
+			ExtendsContentIntoTitleBar = UseClientSideDecorations && !OperatingSystem.IsMacOS();
 #endif
 			Title = OperatingSystem.IsLinux() ? Strings.DesktopAppDisplayName.GetLocalizedResource() : "Files";
 #if !WINDOWS
