@@ -702,9 +702,7 @@ namespace Files.App.ViewModels.UserControls
 					break;
 
 				case SectionType.Network:
-					// macOS mounts network shares under /Volumes, which the Drives section already lists,
-					// and has no network discovery, so the section would only repeat the Drives entries.
-					if (!ShowNetworkSection || OperatingSystem.IsMacOS())
+					if (!ShowNetworkSection)
 						break;
 					section = BuildSection(Strings.Network.GetLocalizedResource(), sectionType, new ContextMenuOptions { ShowHideSection = true }, false);
 					section.IsHeader = true;
@@ -946,6 +944,8 @@ namespace Files.App.ViewModels.UserControls
 
 #if !WINDOWS
 			navigationPath ??= (item as DriveItem)?.Path;
+			if (await NavigationHelpers.TryOpenNetworkServerAsync(navigationPath))
+				return;
 #endif
 			if (await DriveHelpers.CheckEmptyDrive(navigationPath))
 				return;
