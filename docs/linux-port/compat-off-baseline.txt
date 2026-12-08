@@ -1,2 +1,0 @@
-# Compiler error keys of: dotnet build src/Files.App -f net10.0-desktop -p:FilesWin32Compat=false
-# One "file: error CODE: message" per line. Regenerate with scripts/linux/compat-off-check.sh --update.

@@ -1,9 +1,0 @@
-commit: b209af496
-date: 2026-10-08
-captured: home
-captured: folder-details
-captured: folder-grid
-captured: recycle-bin
-captured: settings
-captured: context-menu
-captured: properties
