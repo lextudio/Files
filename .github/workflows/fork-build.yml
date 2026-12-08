@@ -1,0 +1,55 @@
+# Verification only: builds the app on Windows in a fork, where ci.yml is skipped.
+# Same steps and flags as the Debug x64 leg of the build job in ci.yml.
+
+name: Fork build check
+
+on:
+  push:
+    branches:
+      - sample/ci-check
+
+permissions:
+  contents: read
+
+jobs:
+
+  build:
+
+    runs-on: windows-2025-vs2026
+
+    steps:
+
+    - name: Checkout the repository
+      uses: actions/checkout@v6
+    - name: Setup MSBuild
+      uses: microsoft/setup-msbuild@v3
+    - name: Setup NuGet
+      uses: NuGet/setup-nuget@v3
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v5
+      with:
+        global-json-file: global.json
+
+    - name: Restore Files
+      shell: pwsh
+      run: |
+        msbuild Files.slnx `
+          -t:Restore `
+          -p:Platform=x64 `
+          -p:Configuration=Debug `
+          -p:PublishReadyToRun=true `
+          -v:quiet
+
+    - name: Build Files
+      shell: pwsh
+      run: |
+        msbuild `
+          -warnaserror `
+          -warnnotaserror:CS0612,CS0618,CS0672,IL2104 `
+          src\Files.App\Files.App.csproj `
+          -t:Build `
+          -p:Configuration=Debug `
+          -p:Platform=x64 `
+          -p:AppxBundle=Never `
+          -p:GenerateAppxPackageOnBuild=false `
+          -v:quiet
